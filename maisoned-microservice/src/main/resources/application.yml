@@ -1,0 +1,55 @@
+spring:
+#  rabbitmq:
+#    host: "localhost"
+#    port: 5672
+#    username: "guest"
+#    password: "guest"
+  profiles:
+    active: "default"
+  config:
+    import: optional:configserver:${CONFIG_SERVICE_URL:http://localhost:9999}
+  application:
+    name: maisoned
+  datasource:
+    url: 'jdbc:h2:mem:maisondb'
+  h2:
+    console:
+      enabled: true
+  #    url : jdbc:mysql://localhost:3306/test
+  #    username: root
+  #    password: root
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+  cloud:
+    config:
+      enabled: true
+    discovery:
+      enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${DISCOVERY_SERVICE_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+    hostname: localhost
+
+
+
+build :
+  version : "1.0"
+
+
+author:
+  name: "adem ziri"
+  email: "ziriadem33@gmail.com"
+server:
+  port: 8089
